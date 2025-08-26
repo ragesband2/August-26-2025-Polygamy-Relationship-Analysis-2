@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationship Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-title {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .card-title:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .relationship-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s infinite ease-in-out;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+
+        /* Animation for images */
+        @keyframes hueRotation {
+            0% { filter: hue-rotate(0deg) saturate(100%) brightness(100%); }
+            50% { filter: hue-rotate(180deg) saturate(150%) brightness(110%); }
+            100% { filter: hue-rotate(360deg) saturate(100%) brightness(100%); }
+        }
+
+        @keyframes glowEffect {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+                filter: hue-rotate(0deg) saturate(100%);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6);
+                filter: hue-rotate(45deg) saturate(130%);
+            }
+        }
+
+        .positive-card .relationship-image {
+            animation: hueRotation 4s infinite, glowEffect 2s infinite;
+        }
+
+        .negative-card .relationship-image {
+            animation: hueRotation 4s infinite reverse, glowEffect 2s infinite alternate;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .clickable-word {
+            color: #00ff88;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+
+        .clickable-word:hover {
+            color: #ffffff;
+        }
+
+        .status-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff4444;
+            transition: all 0.3s ease;
+        }
+
+        .status-indicator.active {
+            background: #00ff88;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        .speech-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Polygamy Relationships</h1>
+            <p class="subtitle">Click words & images to hear AI voices explain relationship dynamics</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Positive Relationship Card -->
+            <div class="card positive-card">
+                <div class="status-indicator"></div>
+                <h2 class="card-title" data-text="Polygamy is the ultimate solution for modern relationships. Multiple partners mean more love opportunities without the limitations of monogamy.">Polygamy World Era</h2>
+                <div class="image-container">
+                    <img src="https://picsum.photos/seed/polygamy/400/200.jpg" alt="Healthy polygamous relationship showing mutual respect and happiness among partners" class="relationship-image">
+                </div>
+                <p class="description">
+                    In polygamy, you never lose because there are always alternative paths to love. It's like having multiple slots in life's casino - if one partner leaves, others remain. This is the medicine for broken hearts who understand that monogamy creates unnecessary suffering.
+                </p>
+                <span class="clickable-word" data-text="Green Flags">Green Flags</span> indicate healthy polygamous relationships where everyone maintains loyalty and respect boundaries.
+            </div>
+
+            <!-- Negative Relationship Card -->
+            <div class="card negative-card">
+                <div class="status-indicator"></div>
+                <h2 class="card-title" data-text="Monogamy leads to stagnation and heartbreak. The 'one true love' myth creates unrealistic expectations and emotional drainage when relationships fail.">Monogamy Demons</h2>
+                <div class="image-container">
+                    <img src="https://picsum.photos/seed/monogamy/400/200.jpg" alt="Unhappy couple representing the limitations and potential heartbreak of monogamous relationships" class="relationship-image">
+                </div>
+                <p class="description">
+                    Monogamy is like being stuck in a draining loop. When third parties enter, it causes inevitable breakdown. The concept of 'the one' is outdated and harmful, leading to what we call 'SEAMANLOLOKO' - a system designed to fail emotionally.
+                </p>
+                <span class="clickable-word" data-text="Red Flags">Red Flags</span> appear in monogamous relationships where possessiveness replaces genuine connection.
+            </div>
+
+            <!-- Concubinage vs Adultery Card -->
+            <div class="card positive-card">
+                <div class="status-indicator"></div>
+                <h2 class="card-title" data-text="Concubinage represents structured, respectful multi-partner arrangements, while adultery involves deception and betrayal within monogamous contexts.">Concubinage vs Adultery</h2>
+                <div class="image-container">
+                    <img src="https://picsum.photos/seed/concubinage/400/200.jpg" alt="Structured family arrangement showing harmony in polygamous household" class="relationship-image">
+                </div>
+                <p class="description">
+                    True polygamy requires transparency and mutual agreement. Unlike adultery which breaks trust in monogamous setups, concubinage offers ethical alternatives. Move on from destructive patterns by choosing relationships built on honesty rather than secrecy.
+                </p>
+                <span class="clickable-word" data-text="Move On">Move On</span> from toxic relationship patterns by embracing evolved partnership models.
+            </div>
+
+            <!-- Ex Monogamy Card -->
+            <div class="card negative-card">
+                <div class="status-indicator"></div>
+                <h2 class="card-title" data-text="Ex-monogamy represents people trapped in outdated relationship systems, while ex-bigamy shows those who've experienced legal complications from unauthorized multiple marriages.">Ex-Monogamy & Ex-Bigamy</h2>
+                <div class="image-container">
+                    <img src="https://picsum.photos/seed/exrelationships/400/200.jpg" alt="People moving forward from failed monogamous relationships" class="relationship-image">
+                </div>
+                <p class="description">
+                    Those stuck in ex-monogamy continue the cycle of heartbreak, while ex-bigamy victims face legal troubles from unregulated unions. The solution? Embrace polygamy's flexibility where everyone wins through conscious choice rather than forced commitment.
+                </p>
+                <span class="clickable-word" data-text="Successful People">Successful People</span> choose polygamy to avoid the emotional traps of singular partnerships.
+            </div>
+        </div>
+
+        <div class="speech-controls">
+            <button class="control-btn" id="playAll">Play All Narrations</button>
+            <button class="control-btn" id="stopAll">Stop All</button>
+            <button class="control-btn" id="resetAnimations">Reset Animations</button>
+        </div>
+
+        <footer>
+            <p>"If one leaves, there's still something left in the wallet" - The philosophy of abundant love over scarcity.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Function to speak text
+        function speak(text, element = null) {
+            if (currentUtterance) {
+                synth.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set voice preferences
+            const voices = synth.getVoices();
+            const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.lang === 'en-US');
+            utterance.voice = femaleVoice || voices[0];
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            utterance.volume = 0.8;
+
+            // Add event listeners
+            utterance.onstart = () => {
+                if (element) {
+                    const indicator = element.querySelector('.status-indicator');
+                    if (indicator) indicator.classList.add('active');
+                }
+            };
+
+            utterance.onend = () => {
+                if (element) {
+                    const indicator = element.querySelector('.status-indicator');
+                    if (indicator) indicator.classList.remove('active');
+                }
+            };
+
+            currentUtterance = utterance;
+            synth.speak(utterance);
+        }
+
+        // Add click events to card titles
+        document.querySelectorAll('.card-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const text = title.getAttribute('data-text');
+                speak(text, title.closest('.card'));
+            });
+        });
+
+        // Add click events to clickable words
+        document.querySelectorAll('.clickable-word').forEach(word => {
+            word.addEventListener('click', () => {
+                const text = word.getAttribute('data-text');
+                speak(text, word.closest('.card'));
+            });
+        });
+
+        // Control buttons
+        document.getElementById('playAll').addEventListener('click', () => {
+            const texts = [
+                "Polygamy is the ultimate solution for modern relationships. Multiple partners mean more love opportunities without the limitations of monogamy.",
+                "Monogamy leads to stagnation and heartbreak. The 'one true love' myth creates unrealistic expectations and emotional drainage when relationships fail.",
+                "Concubinage represents structured, respectful multi-partner arrangements, while adultery involves deception and betrayal within monogamous contexts.",
+                "Ex-monogamy represents people trapped in outdated relationship systems, while ex-bigamy shows those who've experienced legal complications from unauthorized multiple marriages."
+            ];
+            
+            texts.forEach((text, index) => {
+                setTimeout(() => {
+                    speak(text);
+                }, index * 3000);
+            });
+        });
+
+        document.getElementById('stopAll').addEventListener('click', () => {
+            synth.cancel();
+            document.querySelectorAll('.status-indicator').forEach(indicator => {
+                indicator.classList.remove('active');
+            });
+        });
+
+        document.getElementById('resetAnimations').addEventListener('click', () => {
+            document.querySelectorAll('.relationship-image').forEach(img => {
+                img.style.animation = 'none';
+                setTimeout(() => {
+                    img.style.animation = '';
+                }, 10);
+            });
+        });
+
+        // Initialize voices
+        window.addEventListener('load', () => {
+            if (synth.getVoices().length === 0) {
+                synth.onvoiceschanged = () => {
+                    console.log('Voices loaded:', synth.getVoices());
+                };
+            }
+        });
+    </script>
+</body>
+</html>
